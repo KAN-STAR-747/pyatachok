@@ -449,3 +449,114 @@ ul {
   font-size: 20px;
   line-height: 1.1;
 }
+
+
+/* ---------- 9. Цитаты ---------- */
+.quotes {
+  display: flex;
+  gap: 28px;
+}
+
+.quote-card {
+  display: flex;
+  flex: 1;                     /* три карточки одинаковой ширины */
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+}
+
+.quote-card__avatar {
+  width: 44px;
+  height: 44px;
+  border: var(--border);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.quote-card__title {
+  color: var(--color-accent);
+  font-size: 30px;
+}
+
+.quote-card__text {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.quote-card__source {
+  margin: auto 0 0;            /* прижимаем источник к низу карточки */
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+
+/* ---------- 10. Первоисточники ---------- */
+.sources {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.source-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+  padding: 12px 16px 12px 12px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background-color: var(--color-white);
+  color: var(--color-ink);
+  text-decoration: none;
+  box-shadow: 4px 4px 0 var(--color-ink);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.source-card:hover {
+  background-color: #fff8e6;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+
+.source-card:focus-visible {
+  outline: 4px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.source-card__image,
+.source-card__badge {
+  flex-shrink: 0;              /* картинка не сжимается */
+  width: 96px;
+  height: 72px;
+  border: 2px solid var(--color-ink);
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.source-card__badge {
+  display: grid;
+  place-items: center;
+  background-color: var(--color-honey);
+  font-family: var(--font-title);
+  font-size: 30px;
+}
+
+.source-card__title {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.source-card__note {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
