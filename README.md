@@ -14,18 +14,12 @@
 
 ## Технологии
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
-![Git](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=white)
-![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?logo=github&logoColor=white)
-![Figma](https://img.shields.io/badge/Figma-F24E1E?logo=figma&logoColor=white)
-![Formspree](https://img.shields.io/badge/Formspree-E5122E)
-
 - HTML5: семантическая разметка
 - CSS3: переменные, Flexbox, Grid, медиазапросы, анимации, классы по BEM
 - JavaScript (ES6+) без библиотек
 - Formspree: отправка формы без своего сервера
+- Git и GitHub: история версий, GitHub Pages — хостинг
+- Figma: макеты и прототип
 
 ## Что умеет сайт
 
