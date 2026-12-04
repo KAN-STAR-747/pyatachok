@@ -25,5 +25,4 @@ assets/images/        — изображения
 
 ## Форма обратной связи
 
-В `index.html` у тега `<form>` в атрибуте `action` нужно указать свой адрес из Formspree:
-`https://formspree.io/f/ВАШ_ID`.
+Сообщения отправляются через Formspree: адрес формы указан в атрибуте `action` тега `<form>` в `index.html`.

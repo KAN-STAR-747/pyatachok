@@ -176,12 +176,6 @@ form.addEventListener('submit', async function (event) {
     return;
   }
 
-  // пока в index.html не вставлен свой адрес Formspree
-  if (form.getAttribute('action').includes('ВАШ_ID')) {
-    showStatus('Форма пока не подключена: вставьте свой адрес Formspree в атрибут action.', 'error');
-    return;
-  }
-
   submitButton.disabled = true;
 
   try {
