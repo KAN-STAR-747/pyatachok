@@ -1,70 +1,85 @@
 // =========================================================
 // Сайт-визитка «Пятачок» — интерактивность
 // 1. Бургер-меню
-// 2. Плавная прокрутка по якорям
-// 3. Галерея в модальном окне
-// 4. Проверка и отправка формы
+// 2. Галерея в модальном окне
+// 3. Проверка и отправка формы
+// 4. Эффекты при прокрутке
+// Плавная прокрутка по якорям сделана в CSS (scroll-behavior)
 // =========================================================
+
+// Класс js на <html>: только с ним блоки прячутся перед анимацией
+document.documentElement.classList.add('js');
 
 
 // ---------- 1. Бургер-меню ----------
 const burger = document.querySelector('.burger');
 const nav = document.querySelector('.nav');
 
-// открыть или закрыть меню
-function toggleMenu() {
-  const isOpen = nav.classList.toggle('nav--open');
+// isOpen: true — открыть меню, false — закрыть
+function setMenu(isOpen) {
+  nav.classList.toggle('nav--open', isOpen);
   burger.classList.toggle('burger--open', isOpen);
   burger.setAttribute('aria-expanded', isOpen);
   burger.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
 }
 
-// закрыть меню (нужно после клика по пункту меню)
-function closeMenu() {
-  nav.classList.remove('nav--open');
-  burger.classList.remove('burger--open');
-  burger.setAttribute('aria-expanded', 'false');
-  burger.setAttribute('aria-label', 'Открыть меню');
-}
+burger.addEventListener('click', function () {
+  setMenu(!nav.classList.contains('nav--open'));
+});
 
-burger.addEventListener('click', toggleMenu);
-
-
-// ---------- 2. Плавная прокрутка ----------
-// Находим все ссылки, которые ведут на якорь внутри страницы (href начинается с #)
-const anchorLinks = document.querySelectorAll('a[href^="#"]');
-
-anchorLinks.forEach(function (link) {
-  link.addEventListener('click', function (event) {
-    const targetId = link.getAttribute('href');   // например "#about"
-    const target = document.querySelector(targetId);
-
-    if (!target) {
-      return; // такого блока нет — ничего не делаем
-    }
-
-    event.preventDefault();                       // отменяем мгновенный переход
-    target.scrollIntoView({ behavior: 'smooth' });
-    closeMenu();                                  // на телефоне прячем меню
+// после клика по пункту меню оно закрывается
+document.querySelectorAll('.nav__link').forEach(function (link) {
+  link.addEventListener('click', function () {
+    setMenu(false);
   });
 });
 
 
-// ---------- 3. Галерея в модальном окне ----------
-const galleryItems = document.querySelectorAll('.gallery__item');
-const modal = document.querySelector('#modal');
+// ---------- 2. Галерея в модальном окне ----------
+const items = document.querySelectorAll('.gallery__item');
+const modal = document.querySelector('.modal');
 const modalImage = modal.querySelector('.modal__image');
 const modalCaption = modal.querySelector('.modal__caption');
 const modalDots = modal.querySelector('.modal__dots');
 const closeButton = modal.querySelector('.modal__button--close');
-const prevButton = modal.querySelector('.modal__button--prev');
-const nextButton = modal.querySelector('.modal__button--next');
 
-let currentIndex = 0;      // номер открытой картинки
-let lastFocused = null;    // элемент, на который вернём фокус после закрытия
+let current = 0; // номер открытой картинки
 
-// Создаём по одной точке на каждую картинку
-galleryItems.forEach(function (item, index) {
+// Показать картинку с номером index (листание по кругу)
+function showImage(index) {
+  current = (index + items.length) % items.length;
+  const item = items[current];
+
+  modalImage.src = item.dataset.src;
+  modalImage.alt = item.querySelector('img').alt;
+  modalCaption.textContent = item.dataset.caption;
+
+  // подсвечиваем точку открытой картинки
+  Array.from(modalDots.children).forEach(function (dot, i) {
+    dot.classList.toggle('modal__dot--active', i === current);
+  });
+}
+
+// открыть или закрыть окно
+function setModal(isOpen) {
+  modal.classList.toggle('modal--open', isOpen);
+  modal.setAttribute('aria-hidden', !isOpen);
+  document.body.classList.toggle('no-scroll', isOpen);
+
+  if (isOpen) {
+    closeButton.focus();
+  } else {
+    items[current].focus(); // возвращаемся к картинке в галерее
+  }
+}
+
+// Для каждой картинки: клик по ней и своя точка под окном
+items.forEach(function (item, index) {
+  item.addEventListener('click', function () {
+    showImage(index);
+    setModal(true);
+  });
+
   const dot = document.createElement('button');
   dot.type = 'button';
   dot.className = 'modal__dot';
@@ -75,207 +90,140 @@ galleryItems.forEach(function (item, index) {
   modalDots.appendChild(dot);
 });
 
-const dots = modalDots.querySelectorAll('.modal__dot');
-
-// Показать картинку с номером index
-function showImage(index) {
-  // если вышли за границы — переходим на другой конец (листание по кругу)
-  if (index < 0) {
-    index = galleryItems.length - 1;
-  }
-  if (index >= galleryItems.length) {
-    index = 0;
-  }
-  currentIndex = index;
-
-  const item = galleryItems[index];
-  const smallImage = item.querySelector('.gallery__image');
-
-  modalImage.src = item.dataset.src;
-  modalImage.alt = smallImage.alt;
-  modalCaption.textContent = item.dataset.caption;
-
-  // подсвечиваем точку открытой картинки
-  dots.forEach(function (dot, dotIndex) {
-    dot.classList.toggle('modal__dot--active', dotIndex === index);
-  });
-}
-
-function openModal(index) {
-  lastFocused = document.activeElement;
-  showImage(index);
-  modal.hidden = false;
-  document.body.classList.add('no-scroll');
-  closeButton.focus();
-}
-
-function closeModal() {
-  modal.hidden = true;
-  document.body.classList.remove('no-scroll');
-  if (lastFocused) {
-    lastFocused.focus();
-  }
-}
-
-galleryItems.forEach(function (item, index) {
-  item.addEventListener('click', function () {
-    openModal(index);
-  });
+modal.querySelector('.modal__button--prev').addEventListener('click', function () {
+  showImage(current - 1);
+});
+modal.querySelector('.modal__button--next').addEventListener('click', function () {
+  showImage(current + 1);
+});
+closeButton.addEventListener('click', function () {
+  setModal(false);
 });
 
-closeButton.addEventListener('click', closeModal);
-
-prevButton.addEventListener('click', function () {
-  showImage(currentIndex - 1);
-});
-
-nextButton.addEventListener('click', function () {
-  showImage(currentIndex + 1);
-});
-
-// Клик по тёмному фону (но не по картинке) закрывает окно
+// Клик по тёмному фону закрывает окно
 modal.addEventListener('click', function (event) {
   if (event.target === modal) {
-    closeModal();
+    setModal(false);
   }
 });
 
-// Управление с клавиатуры: Esc — закрыть, стрелки — листать
+// Клавиатура: Esc — закрыть, стрелки — листать
 document.addEventListener('keydown', function (event) {
-  if (modal.hidden) {
-    return;
-  }
-  if (event.key === 'Escape') {
-    closeModal();
-  } else if (event.key === 'ArrowLeft') {
-    showImage(currentIndex - 1);
-  } else if (event.key === 'ArrowRight') {
-    showImage(currentIndex + 1);
-  }
+  if (!modal.classList.contains('modal--open')) return;
+
+  if (event.key === 'Escape') setModal(false);
+  if (event.key === 'ArrowLeft') showImage(current - 1);
+  if (event.key === 'ArrowRight') showImage(current + 1);
 });
 
 
-// ---------- 4. Форма обратной связи ----------
+// ---------- 3. Форма обратной связи ----------
 const form = document.querySelector('.form');
-const nameInput = form.querySelector('#name');
-const emailInput = form.querySelector('#email');
-const messageInput = form.querySelector('#message');
 const submitButton = form.querySelector('.form__button');
 const statusText = form.querySelector('.form__status');
+const fields = form.querySelectorAll('.form__input');
 
-// Показать ошибку под полем
-function showError(input, text) {
-  const errorText = document.querySelector('#' + input.id + '-error');
-  errorText.textContent = text;
-  input.classList.add('form__input--error');
-  input.setAttribute('aria-invalid', 'true');
+// Возвращает текст ошибки для поля или пустую строку, если всё верно
+function getError(field) {
+  const value = field.value.trim();
+
+  if (value === '') return 'Заполните это поле.';
+  if (field.name === 'name' && value.length < 2) return 'Имя должно быть не короче двух букв.';
+  if (field.name === 'email' && !/^\S+@\S+\.\S+$/.test(value)) return 'Адрес должен выглядеть как name@example.com.';
+  if (field.name === 'message' && value.length < 5) return 'Сообщение слишком короткое.';
+  return '';
 }
 
-// Убрать ошибку под полем
-function clearError(input) {
-  const errorText = document.querySelector('#' + input.id + '-error');
-  errorText.textContent = '';
-  input.classList.remove('form__input--error');
-  input.removeAttribute('aria-invalid');
+// Показать (или убрать, если text пустой) ошибку под полем
+function setError(field, text) {
+  document.getElementById(field.id + '-error').textContent = text;
+  field.classList.toggle('form__input--error', text !== '');
+  field.setAttribute('aria-invalid', text !== '');
 }
 
-// Простая проверка email: что-то@что-то.что-то
-function isEmailValid(email) {
-  const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return pattern.test(email);
-}
-
-// Проверить все поля. Возвращает true, если ошибок нет
-function validateForm() {
-  let isValid = true;
-
-  const name = nameInput.value.trim();
-  const email = emailInput.value.trim();
-  const message = messageInput.value.trim();
-
-  if (name === '') {
-    showError(nameInput, 'Напишите, как вас зовут.');
-    isValid = false;
-  } else if (name.length < 2) {
-    showError(nameInput, 'Имя должно быть не короче двух букв.');
-    isValid = false;
-  } else {
-    clearError(nameInput);
-  }
-
-  if (email === '') {
-    showError(emailInput, 'Укажите email.');
-    isValid = false;
-  } else if (!isEmailValid(email)) {
-    showError(emailInput, 'Проверьте адрес: он должен выглядеть как name@example.com.');
-    isValid = false;
-  } else {
-    clearError(emailInput);
-  }
-
-  if (message === '') {
-    showError(messageInput, 'Напишите сообщение.');
-    isValid = false;
-  } else if (message.length < 5) {
-    showError(messageInput, 'Сообщение слишком короткое.');
-    isValid = false;
-  } else {
-    clearError(messageInput);
-  }
-
-  return isValid;
-}
-
-// Показать сообщение под кнопкой (type: 'success' или 'error')
+// Сообщение под кнопкой: type — 'success' или 'error'
 function showStatus(text, type) {
   statusText.textContent = text;
   statusText.className = 'form__status form__status--' + type;
 }
 
-// Когда пользователь исправляет поле, ошибка под ним исчезает
-[nameInput, emailInput, messageInput].forEach(function (input) {
-  input.addEventListener('input', function () {
-    clearError(input);
+// когда поле исправляют, ошибка исчезает
+fields.forEach(function (field) {
+  field.addEventListener('input', function () {
+    setError(field, '');
   });
 });
 
+// после анимации «вздрагивания» убираем класс, чтобы она сработала ещё раз
+form.addEventListener('animationend', function () {
+  form.classList.remove('form--shake');
+});
+
 form.addEventListener('submit', async function (event) {
-  event.preventDefault();   // не перезагружаем страницу
+  event.preventDefault(); // не перезагружаем страницу
   showStatus('', 'success');
 
-  if (!validateForm()) {
+  let isValid = true;
+  fields.forEach(function (field) {
+    const error = getError(field);
+    setError(field, error);
+    if (error) isValid = false;
+  });
+
+  if (!isValid) {
     showStatus('Исправьте поля, отмеченные красным.', 'error');
+    form.classList.add('form--shake');
     return;
   }
 
-  // Если в index.html ещё не вставлен адрес Formspree — предупреждаем
-  if (form.action.includes('%D0%92%D0%90%D0%A8_ID') || form.action.includes('ВАШ_ID')) {
+  // пока в index.html не вставлен свой адрес Formspree
+  if (form.getAttribute('action').includes('ВАШ_ID')) {
     showStatus('Форма пока не подключена: вставьте свой адрес Formspree в атрибут action.', 'error');
     return;
   }
 
   submitButton.disabled = true;
-  submitButton.textContent = 'Отправляем…';
 
   try {
-    // Отправляем данные формы в Formspree
     const response = await fetch(form.action, {
       method: 'POST',
       body: new FormData(form),
       headers: { Accept: 'application/json' }
     });
+    if (!response.ok) throw new Error();
 
-    if (response.ok) {
-      showStatus('Спасибо! Сообщение улетело, как воздушный шарик.', 'success');
-      form.reset();
-    } else {
-      showStatus('Не получилось отправить сообщение. Попробуйте ещё раз позже.', 'error');
-    }
+    showStatus('Спасибо! Сообщение улетело, как воздушный шарик.', 'success');
+    form.reset();
   } catch (error) {
-    // сюда попадаем, если нет интернета
-    showStatus('Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.', 'error');
+    showStatus('Не получилось отправить сообщение. Попробуйте позже.', 'error');
   }
 
   submitButton.disabled = false;
-  submitButton.textContent = 'Отправить';
+});
+
+
+// ---------- 4. Эффекты при прокрутке ----------
+const header = document.querySelector('.header');
+const toTop = document.querySelector('.to-top');
+
+function onScroll() {
+  header.classList.toggle('header--scrolled', window.scrollY > 10); // тень шапки
+  toTop.classList.toggle('to-top--visible', window.scrollY > 600);  // кнопка «Наверх»
+}
+
+window.addEventListener('scroll', onScroll);
+onScroll();
+
+// Блоки с классом reveal плавно появляются, когда попадают на экран
+const observer = new IntersectionObserver(function (entries) {
+  entries.forEach(function (entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('reveal--visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(function (block) {
+  observer.observe(block);
 });
