@@ -1,1 +1,267 @@
-/* Адаптивность: планшет и телефон */
+/* =========================================================
+   Адаптивность
+   Планшет: ширина экрана до 1199px
+   Телефон: ширина экрана до 767px
+   ========================================================= */
+
+
+/* ---------- Планшет (768–1199px) ---------- */
+@media (max-width: 1199px) {
+  .nav__link {
+    padding: 8px 10px;
+    font-size: 19px;
+  }
+
+  .hero__inner {
+    gap: 32px;
+  }
+
+  .hero__title {
+    font-size: 72px;
+  }
+
+  .hero__lead {
+    font-size: 26px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .about {
+    grid-template-columns: 1fr 240px;
+    gap: 32px;
+  }
+
+  .gallery {
+    gap: 20px;
+  }
+
+  /* цитаты: две карточки в ряд, третья на всю ширину */
+  .quotes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .quote-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .sources {
+    gap: 18px;
+  }
+
+  /* подвал: первая колонка на всю ширину, остальные две рядом */
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer__column:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+
+/* ---------- Телефон (до 767px) ---------- */
+@media (max-width: 767px) {
+  body {
+    font-size: 17px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .logo {
+    font-size: 28px;
+  }
+
+  /* --- бургер-меню --- */
+  .burger {
+    position: relative;
+    display: block;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: var(--border);
+    border-radius: 12px;
+    background-color: var(--color-honey);
+    box-shadow: 3px 3px 0 var(--color-ink);
+    cursor: pointer;
+  }
+
+  .burger:focus-visible {
+    outline: 4px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* три полоски бургера */
+  .burger__line {
+    position: absolute;
+    left: 10px;
+    width: 22px;
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--color-ink);
+    transition: transform 0.2s, opacity 0.2s;
+  }
+
+  .burger__line:nth-child(1) { top: 13px; }
+  .burger__line:nth-child(2) { top: 20px; }
+  .burger__line:nth-child(3) { top: 27px; }
+
+  /* открытое меню: полоски складываются в крестик */
+  .burger--open .burger__line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger--open .burger__line:nth-child(2) { opacity: 0; }
+  .burger--open .burger__line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* меню прячется под шапкой и показывается классом nav--open */
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    background-color: var(--color-paper);
+    border-bottom: var(--border);
+  }
+
+  .nav--open {
+    display: block;
+  }
+
+  .header__inner {
+    position: relative;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 16px 16px;
+  }
+
+  .nav__link {
+    padding: 12px 16px;
+    font-size: 26px;
+  }
+
+  /* --- hero: одна колонка, картинка над текстом --- */
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 32px;
+    padding-bottom: 96px;
+  }
+
+  .hero__art {
+    order: -1;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .hero__title {
+    font-size: 64px;
+  }
+
+  .hero__lead {
+    font-size: 24px;
+  }
+
+  .hero__text .button {
+    display: block;
+    text-align: center;
+  }
+
+  .hero::before {
+    top: -40px;
+    right: -30px;
+    width: 150px;
+    height: 150px;
+  }
+
+  /* --- секции --- */
+  .section {
+    padding: 44px 0;
+  }
+
+  .section__title {
+    margin-bottom: 24px;
+    font-size: 38px;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .sketch {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  /* галерея: 2 колонки × 3 ряда */
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .gallery__item {
+    padding: 5px 5px 0;
+    box-shadow: 3px 3px 0 var(--color-ink);
+  }
+
+  .gallery__caption {
+    padding: 6px 2px 8px;
+    font-size: 16px;
+  }
+
+  /* цитаты и первоисточники — друг под другом */
+  .quotes {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .sources {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .form {
+    padding: 18px;
+  }
+
+  .form__button {
+    width: 100%;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    text-align: center;
+  }
+
+  /* модальное окно: стрелки переносим вниз, под картинку */
+  .modal__image {
+    max-height: 58vh;
+  }
+
+  .modal__button--prev,
+  .modal__button--next {
+    top: auto;
+    bottom: 22px;
+    margin-top: 0;
+  }
+}
+
+
+/* ---------- Если пользователь отключил анимации в системе ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
