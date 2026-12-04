@@ -24,8 +24,6 @@
   --color-white: #ffffff;
   --color-error: #b3261e;
   --color-error-bg: #ffedea;
-  --color-success: #2e6b2e;
-  --color-success-bg: #e3f4dc;
 
   /* шрифты */
   --font-title: "Neucha", "Comic Sans MS", cursive;
@@ -59,8 +57,8 @@ body {
   line-height: 1.6;
 }
 
-/* пока открыто меню или модальное окно, страница не прокручивается */
-body.no-scroll {
+/* пока открыто окно галереи, страница под ним не прокручивается */
+body:has(.modal:target) {
   overflow: hidden;
 }
 
@@ -198,6 +196,13 @@ ul {
 .nav__link:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+/* чекбокс меню скрываем визуально, но оставляем доступным с клавиатуры */
+.nav-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* бургер на десктопе скрыт, он появляется в responsive.css */
@@ -404,9 +409,10 @@ ul {
   gap: 28px;
 }
 
-/* каждая карточка — кнопка, чтобы её можно было открыть с клавиатуры */
+/* каждая карточка — ссылка на своё модальное окно (#photo-1 … #photo-6) */
 .gallery__item {
   display: block;
+  text-decoration: none;
   width: 100%;
   padding: 8px 8px 0;
   border: var(--border);
@@ -608,46 +614,26 @@ ul {
   resize: vertical;
 }
 
-/* поле с ошибкой: красная рамка и розовый фон */
-.form__input--error {
-  border-color: var(--color-error);
-  background-color: var(--color-error-bg);
-}
-
+/* Подсказка об ошибке скрыта, пока поле заполнено верно.
+   :user-invalid срабатывает, только когда пользователь уже ввёл что-то
+   неправильно или попытался отправить форму — а не сразу при загрузке. */
 .form__error {
+  display: none;
   margin: 6px 0 0;
   color: var(--color-error);
   font-size: 15px;
   font-weight: 700;
 }
 
-/* пустой абзац ошибки не занимает места */
-.form__error:empty {
-  display: none;
-}
-
-.form__status {
-  margin: 20px 0 0;
-  padding: 14px 18px;
-  border: var(--border);
-  border-radius: 12px;
-  font-family: var(--font-title);
-  font-size: 22px;
-  line-height: 1.2;
-}
-
-.form__status:empty {
-  display: none;
-}
-
-.form__status--success {
-  background-color: var(--color-success-bg);
-  color: var(--color-success);
-}
-
-.form__status--error {
+/* поле с ошибкой: красная рамка и розовый фон */
+.form__input:user-invalid {
+  border-color: var(--color-error);
   background-color: var(--color-error-bg);
-  color: var(--color-error);
+}
+
+/* показываем подсказку, которая стоит сразу после неверного поля */
+.form__input:user-invalid + .form__error {
+  display: block;
 }
 
 
@@ -695,20 +681,21 @@ ul {
 
 
 /* ---------- 13. Модальное окно галереи ---------- */
+/* окно скрыто, пока его id не стоит в адресе страницы */
 .modal {
   position: fixed;
   inset: 0;                    /* растягиваем на весь экран */
   z-index: 50;
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   padding: 24px;
   background-color: rgba(59, 42, 32, 0.88);
 }
 
-/* атрибут hidden должен скрывать окно, даже если задан display: flex */
-.modal[hidden] {
-  display: none;
+/* ссылка вида #photo-1 делает окно «целью» (:target), и оно появляется */
+.modal:target {
+  display: flex;
 }
 
 .modal__window {
@@ -744,9 +731,10 @@ ul {
   color: var(--color-ink);
   font-family: var(--font-title);
   font-size: 32px;
-  line-height: 1;
+  text-align: center;
+  line-height: 46px;
+  text-decoration: none;
   box-shadow: 3px 3px 0 var(--color-ink);
-  cursor: pointer;
 }
 
 .modal__button:hover {
@@ -762,20 +750,18 @@ ul {
 .modal__button--prev  { top: 50%; left: 18px; margin-top: -26px; }
 .modal__button--next  { top: 50%; right: 18px; margin-top: -26px; }
 
-/* точки под картинкой: какая картинка открыта */
+/* точки под картинкой: подсвечена та, что открыта сейчас */
 .modal__dots {
   display: flex;
   gap: 10px;
 }
 
 .modal__dot {
+  display: block;
   width: 14px;
   height: 14px;
-  padding: 0;
   border: 2px solid var(--color-white);
   border-radius: 50%;
-  background-color: transparent;
-  cursor: pointer;
 }
 
 .modal__dot--active {

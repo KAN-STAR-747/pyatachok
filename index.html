@@ -25,14 +25,17 @@
         <span class="logo__text">Пятачок</span>
       </a>
 
-      <!-- Кнопка-бургер видна только на телефоне -->
-      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+      <!-- Бургер-меню без JavaScript: скрытый чекбокс + label.
+           Клик по label ставит/снимает галочку, а CSS показывает меню,
+           когда чекбокс отмечен (.nav-toggle:checked ~ .nav). -->
+      <input class="nav-toggle" type="checkbox" id="nav-toggle">
+      <label class="burger" for="nav-toggle" aria-label="Меню">
         <span class="burger__line"></span>
         <span class="burger__line"></span>
         <span class="burger__line"></span>
-      </button>
+      </label>
 
-      <nav class="nav" id="nav" aria-label="Основное меню">
+      <nav class="nav" aria-label="Основное меню">
         <ul class="nav__list">
           <li><a class="nav__link" href="#about">О персонаже</a></li>
           <li><a class="nav__link" href="#gallery">Галерея</a></li>
@@ -94,53 +97,47 @@
     </section>
 
     <!-- ===== Галерея ===== -->
-    <!-- Большая картинка и подпись лежат в data-атрибутах, их берёт script.js -->
+    <!-- Клик по картинке открывает окно #photo-N (см. модальные окна внизу страницы) -->
     <section class="section section--honey" id="gallery" aria-labelledby="gallery-title">
       <div class="container">
         <h2 class="section__title" id="gallery-title">Галерея</h2>
 
         <ul class="gallery">
           <li>
-            <button class="gallery__item" type="button" data-src="assets/images/stamp-1988.jpg"
-                    data-caption="Почтовая марка СССР «Винни-Пух. 1969. Союзмультфильм», 1988. Общественное достояние.">
+            <a class="gallery__item" href="#photo-1">
               <img class="gallery__image" src="assets/images/stamp-1988.jpg" alt="Марка СССР: Пятачок с шариком и зонтом и Винни-Пух" loading="lazy">
               <span class="gallery__caption">Марка СССР</span>
-            </button>
+            </a>
           </li>
           <li>
-            <button class="gallery__item" type="button" data-src="assets/images/postcard.jpg"
-                    data-caption="Открытка Министерства связи СССР. Общественное достояние.">
+            <a class="gallery__item" href="#photo-2">
               <img class="gallery__image" src="assets/images/postcard.jpg" alt="Советская открытка: Винни-Пух и Пятачок с первыми цветами весной" loading="lazy">
               <span class="gallery__caption">Открытка: весна</span>
-            </button>
+            </a>
           </li>
           <li>
-            <button class="gallery__item" type="button" data-src="assets/images/stamp-2012.jpg"
-                    data-caption="Почтовая марка России «Винни-Пух», 2012. Общественное достояние.">
+            <a class="gallery__item" href="#photo-3">
               <img class="gallery__image" src="assets/images/stamp-2012.jpg" alt="Марка России: Пятачок под зонтом и Винни-Пух" loading="lazy">
               <span class="gallery__caption">Под зонтом</span>
-            </button>
+            </a>
           </li>
           <li>
-            <button class="gallery__item" type="button" data-src="assets/images/statue-piglet.jpg"
-                    data-caption="Скульптура Пятачка. Фото: Андрей Субботин, Wikimedia Commons, CC BY 3.0.">
+            <a class="gallery__item" href="#photo-4">
               <img class="gallery__image" src="assets/images/statue-piglet.jpg" alt="Бронзовая скульптура Пятачка среди камней и цветов" loading="lazy">
               <span class="gallery__caption">Скульптура</span>
-            </button>
+            </a>
           </li>
           <li>
-            <button class="gallery__item" type="button" data-src="assets/images/frame-v-gosti.jpg"
-                    data-caption="Кадр из мультфильма «Винни-Пух идёт в гости» (1971), «Союзмультфильм». Используется в учебных целях.">
+            <a class="gallery__item" href="#photo-5">
               <img class="gallery__image" src="assets/images/frame-v-gosti.jpg" alt="Кадр мультфильма «Винни-Пух идёт в гости»: Пятачок, Винни-Пух и Кролик" loading="lazy">
               <span class="gallery__caption">Кадр из мультфильма</span>
-            </button>
+            </a>
           </li>
           <li>
-            <button class="gallery__item" type="button" data-src="assets/images/shepard-group.jpg"
-                    data-caption="Иллюстрация Э. Х. Шепарда к «Винни-Пуху» А. А. Милна. Общественное достояние.">
+            <a class="gallery__item" href="#photo-6">
               <img class="gallery__image" src="assets/images/shepard-group.jpg" alt="Рисунок Шепарда: Кристофер Робин, Пух, Пятачок и другие герои" loading="lazy">
               <span class="gallery__caption">Рисунок Шепарда</span>
-            </button>
+            </a>
           </li>
         </ul>
       </div>
@@ -230,34 +227,34 @@
     </section>
 
     <!-- ===== Форма обратной связи ===== -->
-    <!-- В action вставьте свой адрес из Formspree: https://formspree.io/f/ВАШ_ID -->
+    <!-- Форма отправляется в Formspree без JavaScript.
+         В action вставьте свой адрес из Formspree: https://formspree.io/f/ВАШ_ID
+         Атрибуты required, minlength и type="email" — встроенная проверка браузера:
+         пока поля заполнены неверно, форма не отправится. -->
     <section class="section section--sky" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <h2 class="section__title" id="contact-title">Написать Пятачку</h2>
 
-        <form class="form" action="https://formspree.io/f/ВАШ_ID" method="POST" novalidate>
+        <form class="form" action="https://formspree.io/f/ВАШ_ID" method="POST">
           <div class="form__field">
             <label class="form__label" for="name">Имя</label>
-            <input class="form__input" id="name" name="name" type="text" placeholder="Как вас зовут?" autocomplete="name">
-            <p class="form__error" id="name-error"></p>
+            <input class="form__input" id="name" name="name" type="text" placeholder="Как вас зовут?" autocomplete="name" required minlength="2">
+            <p class="form__error">Напишите имя — хотя бы две буквы.</p>
           </div>
 
           <div class="form__field">
             <label class="form__label" for="email">Email</label>
-            <input class="form__input" id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email">
-            <p class="form__error" id="email-error"></p>
+            <input class="form__input" id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+            <p class="form__error">Проверьте адрес: он должен выглядеть как name@example.com.</p>
           </div>
 
           <div class="form__field">
             <label class="form__label" for="message">Сообщение</label>
-            <textarea class="form__input form__input--textarea" id="message" name="message" placeholder="Что хотите сказать?"></textarea>
-            <p class="form__error" id="message-error"></p>
+            <textarea class="form__input form__input--textarea" id="message" name="message" placeholder="Что хотите сказать?" required minlength="5"></textarea>
+            <p class="form__error">Напишите сообщение — хотя бы пять символов.</p>
           </div>
 
           <button class="button form__button" type="submit">Отправить</button>
-
-          <!-- Сюда script.js пишет сообщение об успехе или ошибке -->
-          <p class="form__status" role="status"></p>
         </form>
       </div>
     </section>
@@ -292,18 +289,116 @@
     </div>
   </footer>
 
-  <!-- ===== Модальное окно галереи (скрыто, пока не открыто) ===== -->
-  <div class="modal" id="modal" hidden>
-    <div class="modal__window" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
-      <button class="modal__button modal__button--close" type="button" aria-label="Закрыть">×</button>
-      <button class="modal__button modal__button--prev" type="button" aria-label="Предыдущее изображение">‹</button>
-      <img class="modal__image" src="" alt="">
-      <button class="modal__button modal__button--next" type="button" aria-label="Следующее изображение">›</button>
-      <p class="modal__caption"></p>
-      <div class="modal__dots"></div>
+  <!-- ===== Модальные окна галереи =====
+       Каждое окно скрыто, пока его id не стоит в адресе страницы (#photo-1 и т. д.).
+       В CSS это правило .modal:target. Стрелки и точки — обычные ссылки на соседние окна,
+       крестик ведёт обратно к галерее (#gallery), и окно закрывается. -->
+  <div class="modal" id="photo-1">
+    <a class="modal__button modal__button--close" href="#gallery" aria-label="Закрыть">×</a>
+    <a class="modal__button modal__button--prev" href="#photo-6" aria-label="Предыдущее изображение">‹</a>
+    <a class="modal__button modal__button--next" href="#photo-2" aria-label="Следующее изображение">›</a>
+    <div class="modal__window">
+      <img class="modal__image" src="assets/images/stamp-1988.jpg" alt="Марка СССР: Пятачок с шариком и зонтом и Винни-Пух" loading="lazy">
+      <p class="modal__caption">Почтовая марка СССР «Винни-Пух. 1969. Союзмультфильм», 1988. Общественное достояние.</p>
+      <div class="modal__dots">
+        <a class="modal__dot modal__dot--active" href="#photo-1" aria-label="Изображение 1"></a>
+        <a class="modal__dot" href="#photo-2" aria-label="Изображение 2"></a>
+        <a class="modal__dot" href="#photo-3" aria-label="Изображение 3"></a>
+        <a class="modal__dot" href="#photo-4" aria-label="Изображение 4"></a>
+        <a class="modal__dot" href="#photo-5" aria-label="Изображение 5"></a>
+        <a class="modal__dot" href="#photo-6" aria-label="Изображение 6"></a>
+      </div>
     </div>
   </div>
 
-  <script src="scripts/script.js"></script>
+  <div class="modal" id="photo-2">
+    <a class="modal__button modal__button--close" href="#gallery" aria-label="Закрыть">×</a>
+    <a class="modal__button modal__button--prev" href="#photo-1" aria-label="Предыдущее изображение">‹</a>
+    <a class="modal__button modal__button--next" href="#photo-3" aria-label="Следующее изображение">›</a>
+    <div class="modal__window">
+      <img class="modal__image" src="assets/images/postcard.jpg" alt="Советская открытка: Винни-Пух и Пятачок с первыми цветами весной" loading="lazy">
+      <p class="modal__caption">Открытка Министерства связи СССР. Общественное достояние.</p>
+      <div class="modal__dots">
+        <a class="modal__dot" href="#photo-1" aria-label="Изображение 1"></a>
+        <a class="modal__dot modal__dot--active" href="#photo-2" aria-label="Изображение 2"></a>
+        <a class="modal__dot" href="#photo-3" aria-label="Изображение 3"></a>
+        <a class="modal__dot" href="#photo-4" aria-label="Изображение 4"></a>
+        <a class="modal__dot" href="#photo-5" aria-label="Изображение 5"></a>
+        <a class="modal__dot" href="#photo-6" aria-label="Изображение 6"></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="photo-3">
+    <a class="modal__button modal__button--close" href="#gallery" aria-label="Закрыть">×</a>
+    <a class="modal__button modal__button--prev" href="#photo-2" aria-label="Предыдущее изображение">‹</a>
+    <a class="modal__button modal__button--next" href="#photo-4" aria-label="Следующее изображение">›</a>
+    <div class="modal__window">
+      <img class="modal__image" src="assets/images/stamp-2012.jpg" alt="Марка России: Пятачок под зонтом и Винни-Пух" loading="lazy">
+      <p class="modal__caption">Почтовая марка России «Винни-Пух», 2012. Общественное достояние.</p>
+      <div class="modal__dots">
+        <a class="modal__dot" href="#photo-1" aria-label="Изображение 1"></a>
+        <a class="modal__dot" href="#photo-2" aria-label="Изображение 2"></a>
+        <a class="modal__dot modal__dot--active" href="#photo-3" aria-label="Изображение 3"></a>
+        <a class="modal__dot" href="#photo-4" aria-label="Изображение 4"></a>
+        <a class="modal__dot" href="#photo-5" aria-label="Изображение 5"></a>
+        <a class="modal__dot" href="#photo-6" aria-label="Изображение 6"></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="photo-4">
+    <a class="modal__button modal__button--close" href="#gallery" aria-label="Закрыть">×</a>
+    <a class="modal__button modal__button--prev" href="#photo-3" aria-label="Предыдущее изображение">‹</a>
+    <a class="modal__button modal__button--next" href="#photo-5" aria-label="Следующее изображение">›</a>
+    <div class="modal__window">
+      <img class="modal__image" src="assets/images/statue-piglet.jpg" alt="Бронзовая скульптура Пятачка среди камней и цветов" loading="lazy">
+      <p class="modal__caption">Скульптура Пятачка. Фото: Андрей Субботин, Wikimedia Commons, CC BY 3.0.</p>
+      <div class="modal__dots">
+        <a class="modal__dot" href="#photo-1" aria-label="Изображение 1"></a>
+        <a class="modal__dot" href="#photo-2" aria-label="Изображение 2"></a>
+        <a class="modal__dot" href="#photo-3" aria-label="Изображение 3"></a>
+        <a class="modal__dot modal__dot--active" href="#photo-4" aria-label="Изображение 4"></a>
+        <a class="modal__dot" href="#photo-5" aria-label="Изображение 5"></a>
+        <a class="modal__dot" href="#photo-6" aria-label="Изображение 6"></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="photo-5">
+    <a class="modal__button modal__button--close" href="#gallery" aria-label="Закрыть">×</a>
+    <a class="modal__button modal__button--prev" href="#photo-4" aria-label="Предыдущее изображение">‹</a>
+    <a class="modal__button modal__button--next" href="#photo-6" aria-label="Следующее изображение">›</a>
+    <div class="modal__window">
+      <img class="modal__image" src="assets/images/frame-v-gosti.jpg" alt="Кадр мультфильма «Винни-Пух идёт в гости»: Пятачок, Винни-Пух и Кролик" loading="lazy">
+      <p class="modal__caption">Кадр из мультфильма «Винни-Пух идёт в гости» (1971), «Союзмультфильм». Используется в учебных целях.</p>
+      <div class="modal__dots">
+        <a class="modal__dot" href="#photo-1" aria-label="Изображение 1"></a>
+        <a class="modal__dot" href="#photo-2" aria-label="Изображение 2"></a>
+        <a class="modal__dot" href="#photo-3" aria-label="Изображение 3"></a>
+        <a class="modal__dot" href="#photo-4" aria-label="Изображение 4"></a>
+        <a class="modal__dot modal__dot--active" href="#photo-5" aria-label="Изображение 5"></a>
+        <a class="modal__dot" href="#photo-6" aria-label="Изображение 6"></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="photo-6">
+    <a class="modal__button modal__button--close" href="#gallery" aria-label="Закрыть">×</a>
+    <a class="modal__button modal__button--prev" href="#photo-5" aria-label="Предыдущее изображение">‹</a>
+    <a class="modal__button modal__button--next" href="#photo-1" aria-label="Следующее изображение">›</a>
+    <div class="modal__window">
+      <img class="modal__image" src="assets/images/shepard-group.jpg" alt="Рисунок Шепарда: Кристофер Робин, Пух, Пятачок и другие герои" loading="lazy">
+      <p class="modal__caption">Иллюстрация Э. Х. Шепарда к «Винни-Пуху» А. А. Милна. Общественное достояние.</p>
+      <div class="modal__dots">
+        <a class="modal__dot" href="#photo-1" aria-label="Изображение 1"></a>
+        <a class="modal__dot" href="#photo-2" aria-label="Изображение 2"></a>
+        <a class="modal__dot" href="#photo-3" aria-label="Изображение 3"></a>
+        <a class="modal__dot" href="#photo-4" aria-label="Изображение 4"></a>
+        <a class="modal__dot" href="#photo-5" aria-label="Изображение 5"></a>
+        <a class="modal__dot modal__dot--active" href="#photo-6" aria-label="Изображение 6"></a>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
