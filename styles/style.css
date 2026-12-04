@@ -560,3 +560,229 @@ ul {
   color: var(--color-muted);
   font-size: 14px;
 }
+
+
+/* ---------- 11. Форма обратной связи ---------- */
+.form {
+  max-width: 640px;
+  padding: 28px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+}
+
+.form__field {
+  margin-bottom: 20px;
+}
+
+.form__label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-title);
+  font-size: 22px;
+}
+
+.form__input {
+  width: 100%;
+  padding: 12px 14px;
+  border: var(--border);
+  border-radius: 12px;
+  background-color: #fffdf6;
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: 18px;
+}
+
+.form__input::placeholder {
+  color: #8a7766;
+}
+
+.form__input:focus {
+  outline: 4px solid var(--color-honey);
+  background-color: var(--color-white);
+}
+
+.form__input--textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+/* поле с ошибкой: красная рамка и розовый фон */
+.form__input--error {
+  border-color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+.form__error {
+  margin: 6px 0 0;
+  color: var(--color-error);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* пустой абзац ошибки не занимает места */
+.form__error:empty {
+  display: none;
+}
+
+.form__status {
+  margin: 20px 0 0;
+  padding: 14px 18px;
+  border: var(--border);
+  border-radius: 12px;
+  font-family: var(--font-title);
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.form__status:empty {
+  display: none;
+}
+
+.form__status--success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.form__status--error {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+
+/* ---------- 12. Подвал ---------- */
+.footer {
+  padding: 44px 0 28px;
+  background-color: var(--color-ink);
+  color: #f7ebd0;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 32px;
+}
+
+.footer__title {
+  margin-bottom: 10px;
+  color: var(--color-honey);
+  font-size: 26px;
+}
+
+.footer__text {
+  margin: 0;
+  font-size: 16px;
+}
+
+.footer__list li {
+  margin-bottom: 4px;
+}
+
+.footer__link {
+  color: #ffd98a;
+  font-size: 16px;
+}
+
+.footer__credits {
+  margin: 28px 0 0;
+  padding-top: 16px;
+  border-top: 2px dashed #7a6350;
+  color: #d9c9a8;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+
+/* ---------- 13. Модальное окно галереи ---------- */
+.modal {
+  position: fixed;
+  inset: 0;                    /* растягиваем на весь экран */
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: rgba(59, 42, 32, 0.88);
+}
+
+/* атрибут hidden должен скрывать окно, даже если задан display: flex */
+.modal[hidden] {
+  display: none;
+}
+
+.modal__window {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.modal__image {
+  max-width: min(92vw, 960px);
+  max-height: 70vh;
+  border: 6px solid var(--color-white);
+  border-radius: 6px;
+  background-color: var(--color-white);
+}
+
+.modal__caption {
+  max-width: 40em;
+  margin: 0;
+  color: var(--color-white);
+  font-size: 17px;
+  text-align: center;
+}
+
+.modal__button {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border: var(--border);
+  border-radius: 50%;
+  background-color: var(--color-honey);
+  color: var(--color-ink);
+  font-family: var(--font-title);
+  font-size: 32px;
+  line-height: 1;
+  box-shadow: 3px 3px 0 var(--color-ink);
+  cursor: pointer;
+}
+
+.modal__button:hover {
+  background-color: #ffcf6b;
+}
+
+.modal__button:focus-visible {
+  outline: 4px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+.modal__button--close { top: 18px; right: 18px; }
+.modal__button--prev  { top: 50%; left: 18px; margin-top: -26px; }
+.modal__button--next  { top: 50%; right: 18px; margin-top: -26px; }
+
+/* точки под картинкой: какая картинка открыта */
+.modal__dots {
+  display: flex;
+  gap: 10px;
+}
+
+.modal__dot {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 2px solid var(--color-white);
+  border-radius: 50%;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.modal__dot--active {
+  background-color: var(--color-honey);
+}
+
+.modal__dot:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 2px;
+}
