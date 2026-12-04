@@ -91,8 +91,7 @@
     cursor: pointer;
   }
 
-  /* рамка фокуса, когда до меню дошли клавишей Tab */
-  .nav-toggle:focus-visible + .burger {
+  .burger:focus-visible {
     outline: 4px solid var(--color-accent);
     outline-offset: 2px;
   }
@@ -112,12 +111,12 @@
   .burger__line:nth-child(2) { top: 20px; }
   .burger__line:nth-child(3) { top: 27px; }
 
-  /* чекбокс отмечен (меню открыто): полоски складываются в крестик */
-  .nav-toggle:checked + .burger .burger__line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .nav-toggle:checked + .burger .burger__line:nth-child(2) { opacity: 0; }
-  .nav-toggle:checked + .burger .burger__line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  /* открытое меню: полоски складываются в крестик */
+  .burger--open .burger__line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger--open .burger__line:nth-child(2) { opacity: 0; }
+  .burger--open .burger__line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-  /* меню прячется под шапкой и показывается, когда чекбокс отмечен */
+  /* меню прячется под шапкой и показывается классом nav--open */
   .nav {
     position: absolute;
     top: 100%;
@@ -128,7 +127,7 @@
     border-bottom: var(--border);
   }
 
-  .nav-toggle:checked ~ .nav {
+  .nav--open {
     display: block;
   }
 
