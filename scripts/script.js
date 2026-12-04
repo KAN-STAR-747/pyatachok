@@ -153,3 +153,129 @@ document.addEventListener('keydown', function (event) {
     showImage(currentIndex + 1);
   }
 });
+
+
+// ---------- 4. Форма обратной связи ----------
+const form = document.querySelector('.form');
+const nameInput = form.querySelector('#name');
+const emailInput = form.querySelector('#email');
+const messageInput = form.querySelector('#message');
+const submitButton = form.querySelector('.form__button');
+const statusText = form.querySelector('.form__status');
+
+// Показать ошибку под полем
+function showError(input, text) {
+  const errorText = document.querySelector('#' + input.id + '-error');
+  errorText.textContent = text;
+  input.classList.add('form__input--error');
+  input.setAttribute('aria-invalid', 'true');
+}
+
+// Убрать ошибку под полем
+function clearError(input) {
+  const errorText = document.querySelector('#' + input.id + '-error');
+  errorText.textContent = '';
+  input.classList.remove('form__input--error');
+  input.removeAttribute('aria-invalid');
+}
+
+// Простая проверка email: что-то@что-то.что-то
+function isEmailValid(email) {
+  const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return pattern.test(email);
+}
+
+// Проверить все поля. Возвращает true, если ошибок нет
+function validateForm() {
+  let isValid = true;
+
+  const name = nameInput.value.trim();
+  const email = emailInput.value.trim();
+  const message = messageInput.value.trim();
+
+  if (name === '') {
+    showError(nameInput, 'Напишите, как вас зовут.');
+    isValid = false;
+  } else if (name.length < 2) {
+    showError(nameInput, 'Имя должно быть не короче двух букв.');
+    isValid = false;
+  } else {
+    clearError(nameInput);
+  }
+
+  if (email === '') {
+    showError(emailInput, 'Укажите email.');
+    isValid = false;
+  } else if (!isEmailValid(email)) {
+    showError(emailInput, 'Проверьте адрес: он должен выглядеть как name@example.com.');
+    isValid = false;
+  } else {
+    clearError(emailInput);
+  }
+
+  if (message === '') {
+    showError(messageInput, 'Напишите сообщение.');
+    isValid = false;
+  } else if (message.length < 5) {
+    showError(messageInput, 'Сообщение слишком короткое.');
+    isValid = false;
+  } else {
+    clearError(messageInput);
+  }
+
+  return isValid;
+}
+
+// Показать сообщение под кнопкой (type: 'success' или 'error')
+function showStatus(text, type) {
+  statusText.textContent = text;
+  statusText.className = 'form__status form__status--' + type;
+}
+
+// Когда пользователь исправляет поле, ошибка под ним исчезает
+[nameInput, emailInput, messageInput].forEach(function (input) {
+  input.addEventListener('input', function () {
+    clearError(input);
+  });
+});
+
+form.addEventListener('submit', async function (event) {
+  event.preventDefault();   // не перезагружаем страницу
+  showStatus('', 'success');
+
+  if (!validateForm()) {
+    showStatus('Исправьте поля, отмеченные красным.', 'error');
+    return;
+  }
+
+  // Если в index.html ещё не вставлен адрес Formspree — предупреждаем
+  if (form.action.includes('%D0%92%D0%90%D0%A8_ID') || form.action.includes('ВАШ_ID')) {
+    showStatus('Форма пока не подключена: вставьте свой адрес Formspree в атрибут action.', 'error');
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = 'Отправляем…';
+
+  try {
+    // Отправляем данные формы в Formspree
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json' }
+    });
+
+    if (response.ok) {
+      showStatus('Спасибо! Сообщение улетело, как воздушный шарик.', 'success');
+      form.reset();
+    } else {
+      showStatus('Не получилось отправить сообщение. Попробуйте ещё раз позже.', 'error');
+    }
+  } catch (error) {
+    // сюда попадаем, если нет интернета
+    showStatus('Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.', 'error');
+  }
+
+  submitButton.disabled = false;
+  submitButton.textContent = 'Отправить';
+});
