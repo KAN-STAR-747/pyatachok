@@ -2,8 +2,308 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Пятачок</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Фан-сайт о Пятачке из советских мультфильмов «Союзмультфильма» о Винни-Пухе.">
+  <title>Пятачок — сайт-визитка персонажа</title>
+
+  <!-- Шрифты: Neucha (заголовки) и PT Sans (основной текст) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Neucha&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Стили: сначала основные, потом адаптивные -->
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/responsive.css">
 </head>
 <body>
+
+  <!-- ===== Шапка ===== -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a class="logo" href="#top">
+        <img class="logo__image" src="assets/images/piglet-avatar.jpg" alt="" width="46" height="46">
+        <span class="logo__text">Пятачок</span>
+      </a>
+
+      <!-- Кнопка-бургер видна только на телефоне -->
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+
+      <nav class="nav" id="nav" aria-label="Основное меню">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#about">О персонаже</a></li>
+          <li><a class="nav__link" href="#gallery">Галерея</a></li>
+          <li><a class="nav__link" href="#quotes">Цитаты</a></li>
+          <li><a class="nav__link" href="#sources">Первоисточники</a></li>
+          <li><a class="nav__link" href="#contact">Написать</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Главный экран (hero) ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1 class="hero__title" id="hero-title">Пятачок</h1>
+          <p class="hero__lead">Маленький друг большого медведя из мультфильмов «Союзмультфильма»</p>
+          <blockquote class="hero__quote">
+            <p class="hero__quote-text">«Кажется, дождь собирается…»</p>
+            <cite class="hero__quote-author">— Пятачок, «Винни-Пух», 1969</cite>
+          </blockquote>
+          <a class="button" href="#about">Узнать больше</a>
+        </div>
+
+        <figure class="stamp hero__art">
+          <img class="stamp__image" src="assets/images/stamp-1988.jpg" width="1246" height="893"
+               alt="Пятачок с воздушным шариком и зонтом рядом с Винни-Пухом на почтовой марке СССР 1988 года">
+          <figcaption class="stamp__caption">Почтовая марка СССР, 1988</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== О персонаже ===== -->
+    <section class="section section--paper" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 class="section__title" id="about-title">О персонаже</h2>
+
+        <div class="about">
+          <div class="about__text">
+            <p>Пятачок — маленький поросёнок, самый близкий друг Винни-Пуха. Он живёт в доме с табличкой «Посторонним В», боится темноты и многого другого, но всегда спешит на помощь другу: вместе с Пухом он идёт за мёдом с воздушным шариком, в гости к Кролику и на день рождения ослика Иа.</p>
+            <p>В советских мультфильмах режиссёра Фёдора Хитрука Пятачка озвучила Ия Саввина. Рисованный мир студии «Союзмультфильм» — яркие акварельные фоны, простые линии и добрый юмор — до сих пор узнаваем с первого кадра.</p>
+
+            <ul class="facts">
+              <li class="facts__item"><b class="facts__label">1969–1972</b> три мультфильма</li>
+              <li class="facts__item"><b class="facts__label">Голос:</b> Ия Саввина</li>
+              <li class="facts__item"><b class="facts__label">Режиссёр:</b> Фёдор Хитрук</li>
+              <li class="facts__item"><b class="facts__label">Студия:</b> «Союзмультфильм»</li>
+            </ul>
+          </div>
+
+          <figure class="sketch">
+            <img class="sketch__image" src="assets/images/piglet-milne.jpg" width="500" height="404"
+                 alt="Пятачок у умывальника — чёрно-белый рисунок Э. Х. Шепарда">
+            <figcaption class="sketch__caption">Пятачок в книге А. А. Милна. Рисунок Э. Х. Шепарда</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Галерея ===== -->
+    <!-- Большая картинка и подпись лежат в data-атрибутах, их берёт script.js -->
+    <section class="section section--honey" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <h2 class="section__title" id="gallery-title">Галерея</h2>
+
+        <ul class="gallery">
+          <li>
+            <button class="gallery__item" type="button" data-src="assets/images/stamp-1988.jpg"
+                    data-caption="Почтовая марка СССР «Винни-Пух. 1969. Союзмультфильм», 1988. Общественное достояние.">
+              <img class="gallery__image" src="assets/images/stamp-1988.jpg" alt="Марка СССР: Пятачок с шариком и зонтом и Винни-Пух" loading="lazy">
+              <span class="gallery__caption">Марка СССР</span>
+            </button>
+          </li>
+          <li>
+            <button class="gallery__item" type="button" data-src="assets/images/postcard.jpg"
+                    data-caption="Открытка Министерства связи СССР. Общественное достояние.">
+              <img class="gallery__image" src="assets/images/postcard.jpg" alt="Советская открытка: Винни-Пух и Пятачок с первыми цветами весной" loading="lazy">
+              <span class="gallery__caption">Открытка: весна</span>
+            </button>
+          </li>
+          <li>
+            <button class="gallery__item" type="button" data-src="assets/images/stamp-2012.jpg"
+                    data-caption="Почтовая марка России «Винни-Пух», 2012. Общественное достояние.">
+              <img class="gallery__image" src="assets/images/stamp-2012.jpg" alt="Марка России: Пятачок под зонтом и Винни-Пух" loading="lazy">
+              <span class="gallery__caption">Под зонтом</span>
+            </button>
+          </li>
+          <li>
+            <button class="gallery__item" type="button" data-src="assets/images/statue-piglet.jpg"
+                    data-caption="Скульптура Пятачка. Фото: Андрей Субботин, Wikimedia Commons, CC BY 3.0.">
+              <img class="gallery__image" src="assets/images/statue-piglet.jpg" alt="Бронзовая скульптура Пятачка среди камней и цветов" loading="lazy">
+              <span class="gallery__caption">Скульптура</span>
+            </button>
+          </li>
+          <li>
+            <button class="gallery__item" type="button" data-src="assets/images/frame-v-gosti.jpg"
+                    data-caption="Кадр из мультфильма «Винни-Пух идёт в гости» (1971), «Союзмультфильм». Используется в учебных целях.">
+              <img class="gallery__image" src="assets/images/frame-v-gosti.jpg" alt="Кадр мультфильма «Винни-Пух идёт в гости»: Пятачок, Винни-Пух и Кролик" loading="lazy">
+              <span class="gallery__caption">Кадр из мультфильма</span>
+            </button>
+          </li>
+          <li>
+            <button class="gallery__item" type="button" data-src="assets/images/shepard-group.jpg"
+                    data-caption="Иллюстрация Э. Х. Шепарда к «Винни-Пуху» А. А. Милна. Общественное достояние.">
+              <img class="gallery__image" src="assets/images/shepard-group.jpg" alt="Рисунок Шепарда: Кристофер Робин, Пух, Пятачок и другие герои" loading="lazy">
+              <span class="gallery__caption">Рисунок Шепарда</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Цитаты ===== -->
+    <section class="section section--leaf" id="quotes" aria-labelledby="quotes-title">
+      <div class="container">
+        <h2 class="section__title" id="quotes-title">Что говорил Пятачок</h2>
+
+        <div class="quotes">
+          <article class="quote-card">
+            <img class="quote-card__avatar" src="assets/images/piglet-avatar.jpg" alt="" width="44" height="44">
+            <h3 class="quote-card__title">Осторожный</h3>
+            <blockquote class="quote-card__text">«Кто же ходит за мёдом с воздушными шариками?»</blockquote>
+            <p class="quote-card__source">«Винни-Пух», 1969</p>
+          </article>
+          <article class="quote-card">
+            <img class="quote-card__avatar" src="assets/images/piglet-avatar.jpg" alt="" width="44" height="44">
+            <h3 class="quote-card__title">Верный друг</h3>
+            <blockquote class="quote-card__text">«Нет, до пятницы я совершенно свободен!»</blockquote>
+            <p class="quote-card__source">«Винни-Пух идёт в гости», 1971</p>
+          </article>
+          <article class="quote-card">
+            <img class="quote-card__avatar" src="assets/images/piglet-avatar.jpg" alt="" width="44" height="44">
+            <h3 class="quote-card__title">Щедрый</h3>
+            <blockquote class="quote-card__text">«Пух, можно, я тоже подарю его? Как будто от нас обоих!»</blockquote>
+            <p class="quote-card__source">«Винни-Пух и день забот», 1972</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Первоисточники ===== -->
+    <section class="section section--paper" id="sources" aria-labelledby="sources-title">
+      <div class="container">
+        <h2 class="section__title" id="sources-title">Первоисточники</h2>
+
+        <ul class="sources">
+          <li>
+            <a class="source-card" href="https://ru.wikipedia.org/wiki/Винни-Пух_(мультфильм)" target="_blank" rel="noopener">
+              <img class="source-card__image" src="assets/images/stamp-1988.jpg" alt="" loading="lazy">
+              <span class="source-card__text">
+                <span class="source-card__title">«Винни-Пух»</span>
+                <span class="source-card__note">Мультфильм, 1969</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="source-card" href="https://ru.wikipedia.org/wiki/Винни-Пух_идёт_в_гости" target="_blank" rel="noopener">
+              <img class="source-card__image" src="assets/images/frame-v-gosti.jpg" alt="" loading="lazy">
+              <span class="source-card__text">
+                <span class="source-card__title">«Винни-Пух идёт в гости»</span>
+                <span class="source-card__note">Мультфильм, 1971</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="source-card" href="https://ru.wikipedia.org/wiki/Винни-Пух_и_день_забот" target="_blank" rel="noopener">
+              <img class="source-card__image" src="assets/images/frame-den-zabot.jpg" alt="" loading="lazy">
+              <span class="source-card__text">
+                <span class="source-card__title">«Винни-Пух и день забот»</span>
+                <span class="source-card__note">Мультфильм, 1972</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="source-card" href="https://ru.wikipedia.org/wiki/Винни-Пух_(повесть)" target="_blank" rel="noopener">
+              <span class="source-card__badge" aria-hidden="true">Кн.</span>
+              <span class="source-card__text">
+                <span class="source-card__title">«Винни-Пух и все-все-все»</span>
+                <span class="source-card__note">Книга А. А. Милна в пересказе Б. Заходера</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="source-card" href="https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)" target="_blank" rel="noopener">
+              <img class="source-card__image" src="assets/images/shepard-group.jpg" alt="" loading="lazy">
+              <span class="source-card__text">
+                <span class="source-card__title">Winnie-the-Pooh</span>
+                <span class="source-card__note">Оригинал А. А. Милна, 1926</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Форма обратной связи ===== -->
+    <!-- В action вставьте свой адрес из Formspree: https://formspree.io/f/ВАШ_ID -->
+    <section class="section section--sky" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 class="section__title" id="contact-title">Написать Пятачку</h2>
+
+        <form class="form" action="https://formspree.io/f/ВАШ_ID" method="POST" novalidate>
+          <div class="form__field">
+            <label class="form__label" for="name">Имя</label>
+            <input class="form__input" id="name" name="name" type="text" placeholder="Как вас зовут?" autocomplete="name">
+            <p class="form__error" id="name-error"></p>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="email">Email</label>
+            <input class="form__input" id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email">
+            <p class="form__error" id="email-error"></p>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="message">Сообщение</label>
+            <textarea class="form__input form__input--textarea" id="message" name="message" placeholder="Что хотите сказать?"></textarea>
+            <p class="form__error" id="message-error"></p>
+          </div>
+
+          <button class="button form__button" type="submit">Отправить</button>
+
+          <!-- Сюда script.js пишет сообщение об успехе или ошибке -->
+          <p class="form__status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Подвал ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__column">
+          <h3 class="footer__title">Пятачок</h3>
+          <p class="footer__text">© 2026 Талаев В. А., группа ИСП-34. Учебный фан-проект, не является официальным сайтом студии «Союзмультфильм».</p>
+        </div>
+        <div class="footer__column">
+          <h3 class="footer__title">Разделы</h3>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#about">О персонаже</a></li>
+            <li><a class="footer__link" href="#gallery">Галерея</a></li>
+            <li><a class="footer__link" href="#quotes">Цитаты</a></li>
+            <li><a class="footer__link" href="#sources">Первоисточники</a></li>
+          </ul>
+        </div>
+        <div class="footer__column">
+          <h3 class="footer__title">Контакты</h3>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#contact">Форма обратной связи</a></li>
+            <li><a class="footer__link" href="https://github.com/KAN-STAR-747" target="_blank" rel="noopener">GitHub разработчика</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer__credits">Изображения: почтовые марки СССР (1988) и России (2012), открытка Министерства связи СССР, иллюстрации Э. Х. Шепарда — общественное достояние (Wikimedia Commons); скульптура Пятачка — фото Андрея Субботина, CC BY 3.0; кадры мультфильмов «Союзмультфильма» (1971, 1972) приведены в учебных целях. Цитаты — из мультфильмов «Винни-Пух» (1969–1972).</p>
+    </div>
+  </footer>
+
+  <!-- ===== Модальное окно галереи (скрыто, пока не открыто) ===== -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__window" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+      <button class="modal__button modal__button--close" type="button" aria-label="Закрыть">×</button>
+      <button class="modal__button modal__button--prev" type="button" aria-label="Предыдущее изображение">‹</button>
+      <img class="modal__image" src="" alt="">
+      <button class="modal__button modal__button--next" type="button" aria-label="Следующее изображение">›</button>
+      <p class="modal__caption"></p>
+      <div class="modal__dots"></div>
+    </div>
+  </div>
+
+  <script src="scripts/script.js"></script>
 </body>
 </html>
